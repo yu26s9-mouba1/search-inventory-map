@@ -17,10 +17,11 @@ public class SearchInventoryMap {
         HashMap<String, Product> inventory = loadInventory();
 
 
-        System.out.print("What item # are you interested in? ");
-        int id = scanner.nextInt();
+        System.out.print("What product are you interested in? ");
+        String productName = scanner.nextLine();
 
-        Product matchedProduct = inventory.get(id);
+        Product matchedProduct = inventory.get(productName);
+
         if (matchedProduct == null) {
             System.out.println("We don't carry that product");
             return;
