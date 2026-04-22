@@ -2,6 +2,7 @@ package com.pluralsight;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Scanner;
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -13,49 +14,69 @@ public class SearchInventoryMap {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        //Product List
+        System.out.println("==========Welcome to ZAM-ZAM store===========");
+
+        //Loading inventory into Hashmap
         HashMap<String, Product> inventory = loadInventory();
 
+        String choice;
 
-        System.out.print("What product are you interested in? ");
-        String productName = scanner.nextLine();
+        do {
 
-        Product matchedProduct = inventory.get(productName);
+            System.out.print("What product are you interested in? ");
+            String productName = scanner.nextLine();
 
-        if (matchedProduct == null) {
-            System.out.println("We don't carry that product");
-            return;
-        }
-        System.out.printf("We carry %s and the price is $%.2f",
-                matchedProduct.getName(), matchedProduct.getPrice());
+            productName = productName.toLowerCase();
+
+            Product matchedProduct = inventory.get(productName);
+
+            if (matchedProduct == null) {
+                System.out.println("We don't carry that product");
+
+            } else
+                System.out.printf("We carry %s and the price is $%.2f",
+                        matchedProduct.getName(), matchedProduct.getPrice());
+
+//            scanner.nextLine();
+
+
+            System.out.println(); //Jumping to the next line
+
+            System.out.println("Do you want to search again? (yes/no): ");
+             choice = scanner.nextLine();
+        }while (choice.equalsIgnoreCase("yes"));
 
 
         scanner.close();
+
+        System.out.println("Something went wrong, try again");
 
 
     }
 
 
-
+  //Load Inventory from file
     public static HashMap<String, Product> loadInventory() {
 
         HashMap<String, Product> inventory = new HashMap<>();
 
         try {
-            FileReader fr = new FileReader("inventory.csv");
-            BufferedReader br = new BufferedReader(fr);
+//            FileReader fr = new FileReader("inventory.csv");
+            BufferedReader br = new BufferedReader(new FileReader("inventory.csv"));
 
             String line;
 
             while ((line = br.readLine()) != null) {
                 Product p = getProduct(line);
-                inventory.put(p.getName(), p);
+
+                //lowercase key for user search
+                inventory.put(p.getName().toLowerCase() , p);
 
 
             }
 
             br.close();
-            fr.close();
+//            fr.close();
 
         } catch (IOException e) {
             System.out.println("There was an error: " + e.getMessage());
@@ -75,8 +96,8 @@ public class SearchInventoryMap {
         double price = Double.parseDouble(tokens[2]);
 
 
-        //Create and return product object
-        return new Product(id,name, price);
+        //return product object
+        return new Product(id, name, price);
     }
 
 
